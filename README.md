@@ -21,7 +21,8 @@ npx expo start
 2. Copy `.env.example` to `.env` and fill in your `EXPO_PUBLIC_FIREBASE_*` keys.
 3. Restart Expo with `npx expo start -c`. Without `.env`, the app automatically runs in local/offline demo mode with seeded roadmaps.
 
-## Build Android APK via Expo EAS
+## Build Android APK via Expo EAS (Optimized < 50 MB)
+Configured with `expo-build-properties` (`arm64-v8a` single ABI, R8 minification, resource shrinking, legacy native lib compression, and Hermes bundle compression) plus direct `Ionicons` imports to keep the `.apk` well under 50 MB:
 ```bash
 npm install -g eas-cli
 eas login
