@@ -1,24 +1,57 @@
 {
   "expo": {
-    "name": "mathpath-mobile",
+    "name": "MathPath",
     "slug": "mathpath-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "mathpath",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jigyasukalyan.mathpath",
+      "infoPlist": {
+        "NSCameraUsageDescription": "MathPath uses your camera to photograph handwritten math notes and problems to share with the community.",
+        "NSPhotoLibraryUsageDescription": "MathPath accesses your photo library so you can attach math diagrams and solutions to community posts."
+      }
     },
     "android": {
+      "package": "com.jigyasukalyan.mathpath",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#EDF2FF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow MathPath to access your photos to attach diagrams or handwritten problems.",
+          "cameraPermission": "Allow MathPath to use your camera to capture math problems."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#3B5BDB"
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0bdfae17-3924-440f-af6e-243bc6a47b0c"
+      }
     }
   }
 }
